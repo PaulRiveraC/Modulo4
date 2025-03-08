@@ -1,0 +1,28 @@
+Dentro de la carpeta donde esta el proyecto
+npm init --y
+npm install express
+
+
+ejecutar 
+node app.js
+
+npm install body-parser
+
+
+crear proyecto
+create-expo-app contactos --template
+dependencias
+npm install @react-navigation/native react-native-screens react-native-safe-area-context @react-navigation/native-stack
+npm install @rneui/base  @rneui/themed
+npx expo start
+
+
+npm install react-native-safe-area-context@^4.0.0
+npm install @rneui/base @rneui/themed
+npm install @react-navigation/native-stack
+
+npm install -g expo-cli
+npx expo-cli upgrade
+
+conectar base con postgres
+npm install pg

@@ -1,54 +1,48 @@
 import { View, Text, StyleSheet, FlatList } from "react-native"
-import { Button, ListItem } from "@rneui/base"
-import { getAllContacts } from "../rest_client/conctactos"
+import { Button,ListItem } from "@rneui/base"
+import { getAllContacts } from "../rest_client/contactos"
 import { useState } from "react"
 
-export const ContactsList = ()=>{
+export const ContactsList = () => {
 
     const [contactsList, setContactsList] = useState([]);
 
-    const ContactItems=({contact})=>{
+    const ContactItem = ({contact}) => {
         return <ListItem>
-                <ListItem.Content>
-                    <ListItem.Title>{contact.nombre} {contact.apellido}</ListItem.Title>
-                    <ListItem.Subtitle>{contact.celular}</ListItem.Subtitle>
-                </ListItem.Content>
-            </ListItem>
+        <ListItem.Content>
+          <ListItem.Title>{contact.nombre} {contact.apellido}</ListItem.Title>
+          <ListItem.Subtitle>{contact.celular}</ListItem.Subtitle>
+        </ListItem.Content>
+      </ListItem>
     }
-
-    const fnRefreshList =(contacts)=>{
+    
+    const fnRefreshList = (contacts) => {
         setContactsList(contacts);
     }
     return <View>
-        <Text style={styles.titulo}>Lista de contactos</Text>
+        <Text>LISTA DE CONTACTOS</Text>
         <Button
             title="Consultar"
-            onPress={()=>{
+            onPress={() => {
                 getAllContacts(fnRefreshList);
             }}
         />
-        <FlatList 
+        <FlatList
             data={contactsList}
             renderItem={({item})=>{
-                return <ContactItems contact={item}/>
+                return <ContactItem contact={item}/>
             }}
+            keyExtractor={(item) => item.id.toString()} // Añadir keyExtractor
+
         />
     </View>
 }
 
 const styles = StyleSheet.create({
     container: {
-      flex: 1,
-      backgroundColor: '#fff',
-      alignItems: 'center',
-      justifyContent: 'center',
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
-    titulo:{
-        textAlign: 'center', 
-        fontWeight: 'bold', 
-        fontSize: 20,
-        marginTop: 20,
-        marginBottom: 10
-    }
-  });
-  
+});

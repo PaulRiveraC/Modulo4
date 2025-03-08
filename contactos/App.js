@@ -1,18 +1,20 @@
-import { NavigationContainer } from "@react-navigation/native"
-import { createNativeStackNavigator } from "@react-navigation/native-stack"
-import { ContactsList } from "./screens/ContactsList"
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { ContactsList } from './screens/ContactsList'; // Asegúrate de que esta ruta sea correcta
+
+// Crear el stack navigator
+const Stack = createNativeStackNavigator();
 
 export default function App() {
-
-  const StackContacts = createNativeStackNavigator();
-
   return (
     <NavigationContainer>
-      <StackContacts.Navigator>
-        <StackContacts.Screen name="ContactsListNav"
-          component={ContactsList}
+      <Stack.Navigator>
+        <Stack.Screen 
+          name="ContactsListNav" 
+          component={ContactsList} 
         />
-      </StackContacts.Navigator>
+      </Stack.Navigator>
     </NavigationContainer>
   );
 }
